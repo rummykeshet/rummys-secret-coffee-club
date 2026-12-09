@@ -159,6 +159,15 @@ textarea{resize:vertical;min-height:80px}
 .flash-sub{font-size:13px;line-height:1.6;margin-top:4px}
 .flash-sub b{color:#ffe6a3}
 .flash-time{font-size:11px;opacity:.85;margin-top:6px}
+.holiday-banner{margin:0 0 20px;padding:26px 22px 24px;text-align:center;color:#fff;background:linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 55%,#2f6d9e 100%);border:2px solid var(--gold);border-radius:18px;box-shadow:0 12px 30px rgba(31,78,121,.28)}
+.holiday-kicker{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#f4dfa8;font-weight:600;margin-bottom:8px}
+.holiday-headline{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:46px;line-height:1.05;margin-bottom:18px}
+.holiday-dates{display:flex;gap:12px;justify-content:center;margin-bottom:16px}
+.holiday-date{flex:1;max-width:270px;background:rgba(255,255,255,.1);border:1px solid rgba(244,223,168,.55);border-radius:12px;padding:12px 10px}
+.holiday-date span{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#f4dfa8;margin-bottom:5px}
+.holiday-date b{display:block;font-size:17px;font-weight:600;color:#fff}
+.holiday-text{font-size:13.5px;line-height:1.75;color:#eaf2fb}
+.holiday-text b{color:#ffe6a3;font-weight:600}
 .season-banner{background:linear-gradient(120deg,#eaf5ef 0%,#f4efe4 60%,#faf3e6 100%);border:1px solid #b8dcc6;border-radius:14px;padding:14px 18px;text-align:center;margin-bottom:16px;box-shadow:0 4px 14px rgba(45,122,79,.08)}
 .season-kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#2d7a4f;font-weight:600;margin-bottom:6px}
 .season-text{font-size:12.5px;color:#3a5a48;line-height:1.65}
@@ -197,6 +206,12 @@ textarea{resize:vertical;min-height:80px}
   .event-banner{padding:12px 14px 13px}
   .event-kicker{font-size:9.5px;letter-spacing:.14em}
   .event-text{font-size:12.5px}
+  .holiday-banner{padding:22px 16px 20px}
+  .holiday-headline{font-size:37px}
+  .holiday-dates{flex-direction:column;align-items:center;gap:9px}
+  .holiday-date{width:100%}
+  .holiday-date b{font-size:16px}
+  .holiday-text{font-size:12.5px}
   #mobile-bar.show{display:flex;position:fixed;left:0;right:0;bottom:0;align-items:center;gap:12px;padding:11px 14px;padding-bottom:calc(11px + env(safe-area-inset-bottom));background:rgba(255,253,248,.97);border-top:1px solid var(--line);box-shadow:0 -6px 22px rgba(31,78,121,.14);z-index:100}
 }
 </style></head><body>
@@ -210,6 +225,15 @@ textarea{resize:vertical;min-height:80px}
   </div>
   </div>
   <div class="intro">
+  <div class="holiday-banner" id="holiday-banner" data-until="2027-01-09T00:00:00+08:00">
+    <div class="holiday-kicker">&#127796; Holiday notice</div>
+    <div class="holiday-headline">Rummy&rsquo;s on holiday!</div>
+    <div class="holiday-dates">
+      <div class="holiday-date"><span>Last orders for 2026</span><b>Thursday 17 December</b></div>
+      <div class="holiday-date"><span>Back on the roaster</span><b>Wednesday 6 January</b></div>
+    </div>
+    <div class="holiday-text">Rummy will return to fire up the roaster on <b>Wednesday 6&nbsp;January</b>. Depending on workload, orders will be roasted and fulfilled <b>6&ndash;8&nbsp;January</b>.<br>Any orders placed from <b>18&nbsp;December</b> onwards will be scheduled to roast from <b>6&nbsp;January</b>.</div>
+  </div>
   <div class="flash-banner" id="flash-banner" style="display:none">
     <div class="flash-kicker">&#9889; Flash sale</div>
     <div class="flash-headline">20% off all coffee</div>
@@ -222,7 +246,7 @@ textarea{resize:vertical;min-height:80px}
     <span class="event-text">Taste my secret beans<br><b>Thursday 19 November</b> &middot; Wembley<br>Two sessions: 4&ndash;5pm or 5:30&ndash;6:30pm<br>$20 per person</span>
     <span class="event-cta">Get your tickets &rarr;</span>
   </a>
-  <script>(function(){var e=document.getElementById('event-banner');if(e&&Date.now()>Date.parse(e.getAttribute('data-until')))e.remove();})();</script>
+  <script>(function(){['event-banner','holiday-banner'].forEach(function(id){var e=document.getElementById(id);if(e&&Date.now()>Date.parse(e.getAttribute('data-until')))e.remove();});})();</script>
   <div class="promo-banner">
     <div class="promo-headline">&ldquo;Don&rsquo;t just drink coffee.<br>Discover it.&rdquo;</div>
     <div class="promo-sub" id="promo-sub">Buy 3 or more bags and get <b>15% off</b>, automatically.</div>
