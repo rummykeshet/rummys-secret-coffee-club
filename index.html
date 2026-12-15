@@ -585,7 +585,13 @@ const DISCOUNTS = {
   'SECRETWHOLESALE30': 30,
   'VERYSECRET40': 40,
   'PCNGB40': 40,
+  'THANKYOU2026': 20,
 };
+// Codes that switch themselves off at a set time (Perth time). Mirrored in STRIPE.gs (SC_CODE_EXPIRES).
+const CODE_EXPIRES = {
+  'THANKYOU2026': Date.parse('2026-12-17T23:59:59+08:00'),
+};
+function codeExpired(c){return !!CODE_EXPIRES[c] && Date.now()>CODE_EXPIRES[c];}
 
 // Automatic volume discount: buy this many bags or more, get this % off the coffee subtotal.
 // Does not stack with a discount code above - whichever gives the bigger discount applies.
@@ -1039,6 +1045,11 @@ function applyDiscount(){
     recalc();
     return;
   }
+  if(DISCOUNTS[raw] && codeExpired(raw)){
+    discountPercent=0; discountCodeApplied='';
+    msg.textContent='Sorry, that code has expired.';
+    msg.style.color='#c0392b'; recalc(); return;
+  }
   if(DISCOUNTS[raw]){
     discountPercent=DISCOUNTS[raw];
     discountCodeApplied=raw;
@@ -1061,7 +1072,7 @@ function computeDiscount(coffee){
     const flashPct = coffee>FLASH_BIG_OVER ? FLASH_BIG_PERCENT : FLASH_PERCENT;
     return { pct: flashPct, code: 'FLASHSALE', label: 'Flash sale '+flashPct+'%', base: coffee };
   }
-  const codePct = discountPercent;
+  const codePct = codeExpired(discountCodeApplied) ? 0 : discountPercent;
   const codeBase = EXCLUDED_CODES.includes(discountCodeApplied) ? PRODUCTS.reduce((s,p)=>s+(p.excludeCodes?0:qty[p.id]*p.price),0) : coffee;
   const volPct = bagCount() >= VOLUME_DISCOUNT_MIN_BAGS ? VOLUME_DISCOUNT_PERCENT : 0;
   if(codePct > 0 && codeBase > 0 && codeBase*codePct >= coffee*volPct){
