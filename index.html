@@ -597,7 +597,7 @@ const DISCOUNTS = {
 };
 // Codes that switch themselves off at a set time (Perth time). Mirrored in STRIPE.gs (SC_CODE_EXPIRES).
 const CODE_EXPIRES = {
-  'THANKYOU2026': Date.parse('2026-12-17T23:59:59+08:00'),
+  'THANKYOU2026': Date.parse('2026-12-18T06:30:00+08:00'),
 };
 function codeExpired(c){return !!CODE_EXPIRES[c] && Date.now()>CODE_EXPIRES[c];}
 
